@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WasteNet Project | Automated Waste Classification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {}
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .section-title {
+            @apply text-3xl font-bold text-slate-800 mb-4 text-center;
+        }
+        .section-subtitle {
+            @apply text-lg text-slate-600 mb-8 text-center max-w-3xl mx-auto;
+        }
+        .card {
+            @apply bg-white rounded-xl shadow-lg overflow-hidden p-6 transition-transform duration-300 hover:scale-105;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-slate-800">WasteNet</a>
+            <div class="space-x-6 text-slate-600 font-medium">
+                <a href="#problem" class="hover:text-emerald-600">The Problem</a>
+                <a href="#solution" class="hover:text-emerald-600">Our Solution</a>
+                <a href="#results" class="hover:text-emerald-600">Results</a>
+                <a href="#team" class="hover:text-emerald-600">Team</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="bg-emerald-600 text-white pt-24 pb-32">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold mb-4">WasteNet: AI-Powered Waste Classification</h1>
+            <p class="text-xl max-w-3xl mx-auto mb-8">
+                A deep learning project leveraging transfer learning to accurately classify 30 types of household waste, paving the way for smarter recycling solutions.
+            </p>
+            <div class="space-x-4">
+                <a href="CSE463__Computer_Vision_Project.pdf" class="border-2 border-white font-bold py-3 px-6 rounded-lg hover:bg-white hover:text-emerald-600 transition-colors">Read The Paper</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem Section -->
+    <section id="problem" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">The Challenge of Modern Waste</h2>
+            <p class="section-subtitle">
+                Effective waste management is a critical global issue. Manual sorting is slow, costly, and prone to errors, leading to contaminated recycling streams and increased landfill usage. Automation is key to a sustainable future.
+            </p>
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden md:flex">
+                <div class="md:shrink-0">
+                    <img class="h-64 w-full object-cover md:h-full md:w-64" src="images\environmental_impact.jpg" alt="Illustration of waste affecting the environment">
+                </div>
+                <div class="p-8">
+                    <div class="uppercase tracking-wide text-sm text-emerald-600 font-semibold">The Problem</div>
+                    <h3 class="mt-2 text-2xl font-bold text-slate-800">Why Automated Sorting Matters</h3>
+                    <p class="mt-4 text-slate-600">Current manual sorting methods can't keep up with the volume and complexity of modern waste. This inefficiency leads to:
+                    </p>
+                    <ul class="mt-4 list-disc list-inside text-slate-600 space-y-2">
+                        <li>Lower recycling rates and material quality.</li>
+                        <li>Increased operational costs for waste facilities.</li>
+                        <li>Significant environmental impact from mismanaged waste.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Solution Section -->
+    <section id="solution" class="py-20 bg-slate-100">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Our Solution: WasteNet</h2>
+            <p class="section-subtitle">
+                We developed a deep learning model to accurately and automatically classify waste images. Our approach uses transfer learning to leverage the power of a state-of-the-art neural network, adapting it to our specific task.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Methodology Highlights</h3>
+                    <ul class="space-y-4 text-slate-600">
+                        <li><strong class="text-slate-700">Dataset:</strong> Utilized a balanced dataset of 15,000 images across 30 distinct waste classes.</li>
+                        <li><strong class="text-slate-700">Model:</strong> Employed the powerful and efficient EfficientNetV2B0 architecture.</li>
+                        <li><strong class="text-slate-700">Training Strategy:</strong> A two-phase approach using initial training with frozen layers, followed by fine-tuning with a low learning rate to achieve high accuracy.</li>
+                        <li><strong class="text-slate-700">Data Augmentation:</strong> Artificially expanded the training data with random transformations to build a more robust and generalized model.</li>
+                    </ul>
+                </div>
+                <div class="card p-0">
+                     <!-- IMPORTANT: Replace this placeholder with the actual image: image_b39ff1.jpg -->
+                    <img src="images\Sample Waste Images.png" alt="Sample images from the waste dataset" class="rounded-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Performance & Results</h2>
+            <p class="section-subtitle">
+                After comprehensive training and fine-tuning, our model achieved a final test accuracy of <span class="font-bold text-emerald-600">70.40%</span>. This demonstrates the model's strong ability to generalize to new, unseen waste images.
+            </p>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="card">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 text-center">Training & Validation Curves</h3>
+                    <img src="images\Training & Validation Curves.png" alt="Training and validation accuracy and loss curves" class="rounded-lg shadow-md">
+                    <p class="text-slate-600 mt-4 text-sm">The learning curves clearly show the moment fine-tuning began (Epoch 11), leading to a dramatic and steady increase in performance and decrease in loss.</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 text-center">Performance Deep Dive</h3>
+                    <!-- IMPORTANT: Replace this placeholder with the actual image: Screenshot 2025-09-22 045111.jpg -->
+                    <img src="images\Performance Deep Dive.png" alt="Confusion matrix" class="rounded-lg shadow-md">
+                    <p class="text-slate-600 mt-4 text-sm">The confusion matrix reveals the model's strengths (e.g., classifying 'shoes') and challenges (e.g., distinguishing between similar types of metal cans).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Tech Stack -->
+    <section id="tech" class="py-20 bg-slate-100">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Technology Stack</h2>
+            <p class="section-subtitle">This project was built using industry-standard tools for machine learning and data science.</p>
+            <div class="flex justify-center items-center gap-8 md:gap-12 flex-wrap">
+                <div class="text-center">
+                    <img src="https://www.python.org/static/community_logos/python-logo-generic.svg" alt="Python Logo" class="h-16 mx-auto">
+                    <p class="mt-2 text-slate-700 font-semibold">Python</p>
+                </div>
+                <div class="text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Tensorflow_logo.svg" alt="TensorFlow Logo" class="h-16 mx-auto">
+                    <p class="mt-2 text-slate-700 font-semibold">TensorFlow</p>
+                </div>
+                <div class="text-center">
+                    <img src="https://keras.io/img/logo.png" alt="Keras Logo" class="h-16 mx-auto">
+                    <p class="mt-2 text-slate-700 font-semibold">Keras</p>
+                </div>
+                <div class="text-center">
+                    <img src="https://scikit-learn.org/stable/_static/scikit-learn-logo-small.png" alt="Scikit-learn Logo" class="h-16 mx-auto">
+                    <p class="mt-2 text-slate-700 font-semibold">Scikit-learn</p>
+                </div>
+                <div class="text-center">
+                    <img src="https://pandas.pydata.org/static/img/pandas_white.svg" alt="Pandas Logo" class="h-16 mx-auto">
+                    <p class="mt-2 text-slate-700 font-semibold">Pandas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Meet the Team</h2>
+            <p class="section-subtitle">This project was developed by the guidance of the Professor and a team of students from BRAC University's Department of Computer Science & Engineering.</p>
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Team Member 1 -->
+                <div class="card text-center items-center">
+                    <img src="images\Dr. Md. Ashraful Alam.jpg" alt="Author One" class="w-32 h-32 rounded-full mx-auto mb-4">
+                    <h3 class="text-xl font-bold text-slate-800">Dr. Md. Ashraful Alam</h3>
+                    <p class="text-slate-600">Associate Professor</p>
+                    <p class="text-slate-600">Department of Computer Science and Engineering</p>
+                    <p class="text-slate-600">BRAC University</p>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <a href="https://www.bracu.ac.bd/about/people/md-ashraful-alam-phd" class="text-slate-500 hover:text-emerald-600">Profile</a>
+                        <a href="https://scholar.google.com/citations?hl=en&user=-o17Jo0AAAAJ" class="text-slate-500 hover:text-emerald-600">Google Scholar</a>
+                    </div>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="card text-center items-center">
+                    <img src="images\abrar ahsan purno.jpg" alt="Author Two" class="w-32 h-32 rounded-full mx-auto mb-4">
+                    <h3 class="text-xl font-bold text-slate-800">Abrar Ahsan Purno</h3>
+                    <p class="text-slate-600">Student</p>
+                    <p class="text-slate-600">BRAC University</p>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <a href="https://www.linkedin.com/in/abrarahsan007/" class="text-slate-500 hover:text-emerald-600">LinkedIn</a>
+                        <a href="https://github.com/pur-no" class="text-slate-500 hover:text-emerald-600">GitHub</a>
+                    </div>
+                </div>
+                <!-- Team Member 3 -->
+                <div class="card text-center items-center">
+                    <img src="images\sameer sakib.jpeg" alt="Author Three" class="w-32 h-32 rounded-full mx-auto mb-4">
+                    <h3 class="text-xl font-bold text-slate-800">Sameer Sakib</h3>
+                    <p class="text-slate-600">Student</p>
+                    <p class="text-slate-600">BRAC University</p>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <a href="https://www.linkedin.com/in/mdsameersakib/" class="text-slate-500 hover:text-emerald-600">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 WasteNet Project. All Rights Reserved.</p>
+            <p class="text-sm mt-2">A project for CSE463: Computer Vision at BRAC University.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
